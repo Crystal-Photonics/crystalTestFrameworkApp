@@ -814,7 +814,7 @@ static void lua_object_to_string(QPlainTextEdit *console, sol::object &obj, QStr
     v = "";
     t = "";
     if (obj.get_type() == sol::type::number) {
-        v = QString::number(obj.as<double>());
+        v = QString::number(obj.as<double>(), 'g', 24);
         t = "n";
     } else if (obj.get_type() == sol::type::boolean) {
         if (obj.as<bool>()) {
@@ -968,7 +968,7 @@ static sol::object sol_object_from_type_string(QPlainTextEdit *console, sol::sta
         }
     } else if (value_type == "n") {
         bool ok = false;
-        double index_d = v.toFloat(&ok);
+        double index_d = v.toDouble(&ok);
         if (!ok) {
             const auto &message = QObject::tr(
                                       "Could not convert string value to number while loading "
