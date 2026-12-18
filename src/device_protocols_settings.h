@@ -14,6 +14,7 @@ class DeviceProtocolSetting {
     int internet_port;
     QString ip_address;
     QString com_port_name_regex;
+    bool needs_leading_escape;
     int baud;
     QString escape;
     DeviceProtocolSetting::Duration timeout;

@@ -4,18 +4,20 @@
 #include <QDialog>
 
 namespace Ui {
-class InfoWindow;
+    class InfoWindow;
 }
 
-class InfoWindow : public QDialog
-{
+class InfoWindow : public QDialog {
     Q_OBJECT
 
-public:
+    public:
     explicit InfoWindow(QWidget *parent = 0);
     ~InfoWindow();
 
-private:
+    private slots:
+    void on_label_2_linkActivated(const QString &link);
+
+    private:
     Ui::InfoWindow *ui;
 };
 

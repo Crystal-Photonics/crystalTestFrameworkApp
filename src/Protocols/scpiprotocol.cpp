@@ -215,7 +215,7 @@ bool SCPIProtocol::is_correct_protocol() {
     const CommunicationDevice::Duration TIMEOUT = device_protocol_setting.timeout;
 
     escape_characters = device_protocol_setting.escape.toStdString();
-    bool use_leading_escape = true;
+    bool use_leading_escape = device_protocol_setting.needs_leading_escape;
     USBTMCCommunicationDevice *usbtmctest = dynamic_cast<USBTMCCommunicationDevice *>(device);
     if (usbtmctest) {
         use_leading_escape = false; //tmc devices not need leading escape

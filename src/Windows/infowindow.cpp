@@ -1,6 +1,8 @@
 #include "infowindow.h"
 #include "ui_infowindow.h"
 #include "vc.h"
+#include <QDesktopServices>
+
 InfoWindow::InfoWindow(QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::InfoWindow) {
@@ -15,4 +17,8 @@ InfoWindow::InfoWindow(QWidget *parent)
 
 InfoWindow::~InfoWindow() {
     delete ui;
+}
+
+void InfoWindow::on_label_2_linkActivated(const QString &link) {
+    QDesktopServices::openUrl(QUrl::fromLocalFile(link));
 }

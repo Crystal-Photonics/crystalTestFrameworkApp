@@ -93,6 +93,7 @@ void DeviceProtocolsSettings::parse_settings_file(QString file_name) {
             setting.escape = obj["escape"].toString();
             setting.escape = setting.escape.replace("\\n", "\n");
             setting.escape = setting.escape.replace("\\r", "\r");
+            setting.needs_leading_escape = obj["leading_escape"].toBool(true);
             setting.timeout = std::chrono::milliseconds(obj["timeout_ms"].toInt());
             setting.pause_after_discovery_flush = std::chrono::milliseconds(obj["pause_after_discovery_flush_ms"].toInt());
             if (obj["exclusive"].toString() == "yes") {
